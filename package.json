@@ -1,7 +1,7 @@
 {
   "name": "@skillful2002/dsh-session-delete",
   "version": "0.1.0",
-  "private": false,
+  "private": true,
   "type": "module",
   "description": "Permanently delete DSH sessions and their stored event logs, from the sidebar trash icon, the delete_session tool, or the /delete-session command.",
   "main": "./index.js",

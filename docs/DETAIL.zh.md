@@ -86,11 +86,16 @@ DSH 没有提供会话删除接口：
 
 ## 安装
 
-通过 **插件** > **添加插件** 选择本目录，或：
+本插件只通过 GitHub 分发，不发布到 npm。DSH 的插件管理器原生支持 git 安装
+（`parseInstallSpec` 把 `https://github.com/owner/repo` 识别为 git spec，走 pnpm 的 git 传输）。
+
+通过 **插件** > **添加插件** 填入仓库地址，或：
 
 ```sh
-dsh plugin --profile web add /path/to/dsh-session-delete   # 或 npm 安装：dsh plugin --profile web add @skillful2002/dsh-session-delete
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete
 ```
+
+固定版本：在地址后追加 `#v0.1.0` 或完整 commit sha。
 
 ## 技术说明
 

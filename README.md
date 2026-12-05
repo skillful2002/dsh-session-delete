@@ -25,12 +25,19 @@ directory that would be removed. Deleting is irreversible.
 
 ## Install
 
-Install this directory as a bundle through **Plugins** > **Add plugin**, or:
+This plugin is distributed through GitHub only — it is not published to npm.
+
+Install it as a bundle through **Plugins** > **Add plugin**, entering the
+repository address, or from a shell:
 
 ```sh
-dsh plugin --profile web add /path/to/dsh-session-delete
-# or from npm, once published:
-dsh plugin --profile web add @skillful2002/dsh-session-delete
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete
+```
+
+Pin a release by appending a tag or commit:
+
+```sh
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.0
 ```
 
 ## Limitations

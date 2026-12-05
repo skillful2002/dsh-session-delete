@@ -16,10 +16,24 @@ DSH 没有提供会话删除接口——归档只把会话藏起来、文件一�
 
 ## 安装
 
-通过 **插件** > **添加插件** 选择本目录，或：
+本插件只通过 GitHub 分发，不发布到 npm。
+
+通过 **插件** > **添加插件** 填入仓库地址，或在终端执行：
 
 ```sh
-dsh plugin --profile web add /path/to/dsh-session-delete   # 或 npm 安装：dsh plugin --profile web add @skillful2002/dsh-session-delete
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete
+```
+
+需要固定版本就追加 tag 或 commit：
+
+```sh
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.0
+```
+
+升级到最新提交：
+
+```sh
+dsh plugin --profile desktop update @skillful2002/dsh-session-delete
 ```
 
 ## 已知限制
