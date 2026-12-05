@@ -1,4 +1,4 @@
 - insert:
     - id: dsh-session-delete
-      name: '@liuzhengguo/dsh-session-delete'
+      name: '@skillful2002/dsh-session-delet'
       config: {}

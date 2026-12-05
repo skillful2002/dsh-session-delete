@@ -19,7 +19,7 @@ DSH 没有提供会话删除接口——归档只把会话藏起来、文件一�
 通过 **插件** > **添加插件** 选择本目录，或：
 
 ```sh
-dsh plugin --profile web add /path/to/dsh-session-delete   # 或 npm 安装：dsh plugin --profile web add @liuzhengguo/dsh-session-delete
+dsh plugin --profile web add /path/to/dsh-session-delete   # 或 npm 安装：dsh plugin --profile web add @skillful2002/dsh-session-delet
 ```
 
 ## 已知限制

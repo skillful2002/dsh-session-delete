@@ -1,5 +1,5 @@
 {
-  "name": "@liuzhengguo/dsh-session-delete",
+  "name": "@skillful2002/dsh-session-delet",
   "version": "0.1.0",
   "private": false,
   "type": "module",
@@ -22,7 +22,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/liuzhengguo/dsh-session-delete.git"
+    "url": "git+https://github.com/skillful2002/dsh-session-delet.git"
   },
   "engines": {
     "dsh": ">=0.2.0-rc.1 <0.3.0-0"

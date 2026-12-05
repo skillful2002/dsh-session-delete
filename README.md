@@ -30,7 +30,7 @@ Install this directory as a bundle through **Plugins** > **Add plugin**, or:
 ```sh
 dsh plugin --profile web add /path/to/dsh-session-delete
 # or from npm, once published:
-dsh plugin --profile web add @liuzhengguo/dsh-session-delete
+dsh plugin --profile web add @skillful2002/dsh-session-delet
 ```
 
 ## Limitations
