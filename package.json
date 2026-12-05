@@ -9,7 +9,8 @@
     ".": "./index.js",
     "./client": "./lib/client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./icon.png": "./assets/icon-180.png"
   },
   "files": [
     "index.js",
@@ -18,7 +19,8 @@
     "locale",
     "docs",
     "icon.svg",
-    "README.zh.md"
+    "README.zh.md",
+    "assets"
   ],
   "repository": {
     "type": "git",
