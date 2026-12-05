@@ -29,9 +29,12 @@ The operation, in order:
    the durable archive set gates every later wake. Without `force`, an active
    live session is refused.
 4. Removes the session directory from disk.
-5. The id deliberately stays in the workspace archive set: a deleted
-   session must never return to the sidebar. A restart drops the in-memory
-   object for good; until then the archive set keeps it hidden and inert.
+5. Detaches the id from every workspace that still lists it. **This step
+   matters**: the sidebar row comes from that membership, and DSH never prunes
+   it on its own (an archived id keeps its slot so unarchiving restores
+   position) — without it the deleted session keeps a row that cannot open.
+6. Keeps the id in the workspace archive set as a second guard, so a deleted
+   session never reappears in the default list.
 
 ## Parameters (tool and command)
 

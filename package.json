@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Permanently delete DSH sessions and their stored event logs, via the delete_session tool and the !delete-session command.",
+  "description": "Permanently delete DSH sessions and their stored event logs, from the sidebar trash icon, the delete_session tool, or the /delete-session command.",
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
@@ -17,7 +17,8 @@
     "cordis.patch.yml",
     "locale",
     "docs",
-    "icon.svg"
+    "icon.svg",
+    "README.zh.md"
   ],
   "dsh": {
     "bundle": {

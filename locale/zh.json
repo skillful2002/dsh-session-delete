@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "会话删除",
-    "description": "通过 delete_session 工具和 !delete-session 命令永久删除会话及其存储的事件日志。",
-    "detail": "docs/DETAIL.md"
+    "description": "通过侧边栏垃圾桶图标、delete_session 工具和 /delete-session 命令永久删除会话及其存储的事件日志；删除前弹出不可恢复确认框。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

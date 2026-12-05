@@ -1,5 +1,7 @@
 # dsh-session-delete
 
+English | [中文](README.zh.md)
+
 Permanently delete DSH sessions and their stored event logs.
 
 DSH has no session-deletion API: archiving only hides a session while keeping

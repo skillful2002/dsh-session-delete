@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Session delete",
-    "description": "Permanently delete sessions and their stored event logs through the delete_session tool and the !delete-session command.",
+    "description": "Permanently delete a session and its stored event log from the sidebar trash icon, the delete_session tool, or the /delete-session command; a confirmation dialog states that deletion cannot be undone.",
     "detail": "docs/DETAIL.md"
   }
 }
