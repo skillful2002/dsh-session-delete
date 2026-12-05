@@ -1,7 +1,7 @@
 {
-  "name": "dsh-session-delete",
+  "name": "@liuzhengguo/dsh-session-delete",
   "version": "0.1.0",
-  "private": true,
+  "private": false,
   "type": "module",
   "description": "Permanently delete DSH sessions and their stored event logs, from the sidebar trash icon, the delete_session tool, or the /delete-session command.",
   "main": "./index.js",
@@ -20,6 +20,13 @@
     "icon.svg",
     "README.zh.md"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuzhengguo/dsh-session-delete.git"
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -27,5 +34,19 @@
     "client": {
       "platform": "web"
     }
+  },
+  "dshhub": {
+    "displayName": "Session delete",
+    "summary": "Permanently delete a DSH session and its stored event log from the sidebar.",
+    "categories": [
+      "session"
+    ],
+    "surfaces": [
+      "host",
+      "web"
+    ],
+    "capabilities": [
+      "filesystem"
+    ]
   }
 }
