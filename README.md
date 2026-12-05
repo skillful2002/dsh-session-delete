@@ -40,6 +40,13 @@ Pin a release by appending a tag or commit:
 dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.0
 ```
 
+Or install the tarball attached to a release — the same package contents,
+fetched without git:
+
+```sh
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.0/skillful2002-dsh-session-delete-0.1.0.tgz
+```
+
 ## Limitations
 
 Deletion locates files through the persistence backend's `stat().location`;

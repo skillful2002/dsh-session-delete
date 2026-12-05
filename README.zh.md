@@ -30,6 +30,12 @@ dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-del
 dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.0
 ```
 
+也可以直接装 Release 里附带的 tgz，内容完全相同，但不经过 git：
+
+```sh
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.0/skillful2002-dsh-session-delete-0.1.0.tgz
+```
+
 升级到最新提交：
 
 ```sh
