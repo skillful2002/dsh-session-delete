@@ -37,15 +37,18 @@ dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-del
 Pin a release by appending a tag or commit:
 
 ```sh
-dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.0
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.2
 ```
 
 Or install the tarball attached to a release — the same package contents,
 fetched without git:
 
 ```sh
-dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.0/skillful2002-dsh-session-delete-0.1.0.tgz
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.2/skillful2002-dsh-session-delete-0.1.2.tgz
 ```
+
+The plugin is listed on the community plugin indexes (dsh-market.com and
+awesome-dsh-plugin) once the registration PRs merge.
 
 ## Limitations
 

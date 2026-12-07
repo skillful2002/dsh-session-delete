@@ -27,14 +27,16 @@ dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-del
 需要固定版本就追加 tag 或 commit：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.0
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.2
 ```
 
 也可以直接装 Release 里附带的 tgz，内容完全相同，但不经过 git：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.0/skillful2002-dsh-session-delete-0.1.0.tgz
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.2/skillful2002-dsh-session-delete-0.1.2.tgz
 ```
+
+登记 PR 合并后，本插件会出现在社区插件索引（dsh-market.com 与 awesome-dsh-plugin）中。
 
 升级到最新提交：
 
