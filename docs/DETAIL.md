@@ -9,9 +9,9 @@ plugin composes the verified primitives into one operation exposed three ways.
 
 One Host operation backs every entry point:
 
-- **Sidebar row delete button** — a trash icon at the end of each session row
-  (hover strip), and the same action in the row's `...` menu for touch devices.
-  Clicking opens an irreversible-deletion confirmation dialog: the session
+- **Session row menu item** — "Delete session" lives in the row's `...` menu.
+  Nothing is shown on hover, so a stray click cannot open the confirmation.
+  Choosing it opens an irreversible-deletion confirmation dialog: the session
   title, an explicit "cannot be undone — no recycle bin" warning, and
   Cancel/Delete actions.
 - **`delete_session` tool** — the model calls it with an exact session id.

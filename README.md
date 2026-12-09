@@ -12,10 +12,10 @@ cleanup — into one operation exposed as both an agent tool and a human command
 
 ## Capabilities
 
-- **Sidebar delete button** — a trash icon at the end of each session row
-  (hover strip), and the same action in the row's `...` menu for touch devices.
-  Clicking opens an irreversible-deletion confirmation dialog with the session
-  title and an explicit "cannot be undone — no recycle bin" warning.
+- **Sidebar delete action** — "Delete session" sits in each session row's `...`
+  menu. Nothing appears on hover, so a session cannot be deleted by a stray
+  click. Choosing it opens an irreversible-deletion confirmation dialog with the
+  session title and an explicit "cannot be undone — no recycle bin" warning.
 - **`delete_session` tool** — `delete_session(session_id, force?, dry_run?, allow_self?)`
 - **`/delete-session` command** — `/delete-session <id> [--force] [--dry-run] [--allow-self]`
 

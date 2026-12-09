@@ -14,9 +14,9 @@ DSH 没有提供会话删除接口：
 
 ## 三种用法
 
-### 1. 侧边栏图标（推荐）
+### 1. 侧边栏菜单项（推荐）
 
-鼠标悬停在任意会话行上，行尾会出现**垃圾桶图标**。点击后弹出确认对话框：
+在任意会话行的 `...` 菜单里选择**「删除会话」**。悬停时行尾不再显示任何按钮，避免误点。点击后弹出确认对话框：
 
 - 标题：删除这个会话？
 - 正文：此操作将永久删除该会话及其存储的事件日志，**不可恢复——没有回收站**。
@@ -25,7 +25,7 @@ DSH 没有提供会话删除接口：
 
 点「删除」后执行，成功显示「已删除」，关闭后该行立即从列表消失。
 
-触屏设备（无悬停）可在会话行的 `...` 菜单里找到同样的「删除会话」项。
+触屏与鼠标操作一致：都走 `...` 菜单，没有单独的悬停入口。
 
 ### 2. 让模型删
 
@@ -102,6 +102,6 @@ dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-del
 插件同时包含宿主（Host）和前端（Client）两半：
 
 - 宿主半边 `index.js`：删除操作、`delete_session` 工具、`/delete-session` 命令，以及 `POST /api/dsh-session-delete/delete` 路由。
-- 前端半边 `lib/client.js`：注册 `sidebar.workspaces.session.row.action` 槽位画垃圾桶按钮，`sidebar.workspaces.session.menu.item` 槽位画菜单项，确认弹窗通过 portal 挂到 `document.body`。
+- 前端半边 `lib/client.js`：只注册 `sidebar.workspaces.session.menu.item` 槽位画「删除会话」菜单项（不再注册悬停按钮槽位 `sidebar.workspaces.session.row.action`），确认弹窗通过 portal 挂到 `document.body`。
 
-侧边栏按钮为什么走 HTTP 路由而不是命令？两个原因：DSH 的命令解析只接受 `/` 开头（`parseCommand` 的正则是 `^\/([a-z][a-z0-9_-]*)`），而且命令分发需要能解析出 Agent，冷会话没有 Agent。走认证路由则直接按 id 删除，不受这两点限制。
+会话行为什么走 HTTP 路由而不是命令？两个原因：DSH 的命令解析只接受 `/` 开头（`parseCommand` 的正则是 `^\/([a-z][a-z0-9_-]*)`），而且命令分发需要能解析出 Agent，冷会话没有 Agent。走认证路由则直接按 id 删除，不受这两点限制。
