@@ -9,7 +9,8 @@ plugin composes the verified primitives into one operation exposed three ways.
 
 One Host operation backs every entry point:
 
-- **Session row menu item** — "Delete session" lives in the row's `...` menu.
+- **Session row menu item** — "Delete session" lives in the row's `...` menu,
+  rendered in warning red at the same font size as the other menu items.
   Nothing is shown on hover, so a stray click cannot open the confirmation.
   Choosing it opens an irreversible-deletion confirmation dialog: the session
   title, an explicit "cannot be undone — no recycle bin" warning, and
