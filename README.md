@@ -12,11 +12,11 @@ cleanup — into one operation exposed as both an agent tool and a human command
 
 ## Capabilities
 
-- **Sidebar delete action** — "Delete session" sits in each session row's `...`
-  menu, rendered in warning red at the same font size as the other menu items.
-  Nothing appears on hover, so a session cannot be deleted by a stray
-  click. Choosing it opens an irreversible-deletion confirmation dialog with the
-  session title and an explicit "cannot be undone — no recycle bin" warning.
+- **Sidebar delete menu item** — a "Delete session" item in each session row's
+  `...` menu. Clicking opens an irreversible-deletion confirmation dialog with
+  the session title and an explicit "cannot be undone — no recycle bin" warning.
+  On success the row disappears immediately (no "Ungrouped" residue) and a brief
+  toast confirms the deletion.
 - **`delete_session` tool** — `delete_session(session_id, force?, dry_run?, allow_self?)`
 - **`/delete-session` command** — `/delete-session <id> [--force] [--dry-run] [--allow-self]`
 
@@ -38,14 +38,14 @@ dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-del
 Pin a release by appending a tag or commit:
 
 ```sh
-dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.4
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.5
 ```
 
 Or install the tarball attached to a release — the same package contents,
 fetched without git:
 
 ```sh
-dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.4/skillful2002-dsh-session-delete-0.1.4.tgz
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.5/skillful2002-dsh-session-delete-0.1.5.tgz
 ```
 
 The plugin is listed on the community plugin indexes (dsh-market.com and

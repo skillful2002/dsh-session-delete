@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.5 — 2026-12-15
+
+Deleted sessions now disappear everywhere. The host emits `api-session/removed`
+after detaching the id, so every connected client drops the row from its own
+session list instead of leaving it under "Ungrouped"; a stale row left behind
+by an older version completes the cleanup when clicked instead of reporting
+"session does not exist". Success no longer shows a trailing confirmation
+dialog: the dialog closes and a brief, self-dismissing toast confirms the
+deletion. The delete confirm dialog stays in the shell overlay, and the row's
+hover trash icon is gone — deletion lives only behind the row's `...` menu
+item.
+
 ## 0.1.4 — 2026-12-11
 
 Sidebar menu item visual polish: the delete item now matches the standard

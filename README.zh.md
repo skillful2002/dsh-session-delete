@@ -4,11 +4,11 @@
 
 永久删除 DSH 会话及其存储的事件日志。
 
-DSH 没有提供会话删除接口——归档只把会话藏起来、文件一个都不少，持久化层也没有删除方法。本插件把已验证的原语（会话解析、持久化产物定位、带活动停止的持久归档、工作区成员摘除）组合成一个完整操作，并通过三个入口暴露：侧边栏会话行 `...` 菜单里的「删除会话」项、`delete_session` 工具、`/delete-session` 命令。
+DSH 没有提供会话删除接口——归档只把会话藏起来、文件一个都不少，持久化层也没有删除方法。本插件把已验证的原语（会话解析、持久化产物定位、带活动停止的持久归档、工作区成员摘除）组合成一个完整操作，并通过三个入口暴露：侧边栏 `...` 菜单里的「删除会话」、`delete_session` 工具、`/delete-session` 命令。
 
 ## 功能
 
-- **侧边栏删除项** —— 每个会话行的 `...` 菜单里有「删除会话」项（带垃圾桶图标，文字为警告红色）。悬停时行尾不再出现任何按钮，避免误点；打开菜单并选择该项后，弹出不可恢复确认框，显示会话标题和明确的「不可恢复——没有回收站」提示。
+- **侧边栏删除菜单项** —— 每个会话行的 `...` 菜单里有「删除会话」项。点击弹出不可恢复确认框，显示会话标题和明确的「不可恢复——没有回收站」提示。删除成功后行立即消失（不留「未分组」残留），底部用短暂 TOAST 提示「会话已删除」。
 - **`delete_session` 工具** —— `delete_session(session_id, force?, dry_run?, allow_self?)`
 - **`/delete-session` 命令** —— `/delete-session <id> [--force] [--dry-run] [--allow-self]`（前缀是 `/`，不是 `!`）
 
@@ -27,13 +27,13 @@ dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-del
 需要固定版本就追加 tag 或 commit：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.4
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete#v0.1.5
 ```
 
 也可以直接装 Release 里附带的 tgz，内容完全相同，但不经过 git：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.4/skillful2002-dsh-session-delete-0.1.4.tgz
+dsh plugin --profile desktop add https://github.com/skillful2002/dsh-session-delete/releases/download/v0.1.5/skillful2002-dsh-session-delete-0.1.5.tgz
 ```
 
 登记 PR 合并后，本插件会出现在社区插件索引（dsh-market.com 与 awesome-dsh-plugin）中。
