@@ -25,7 +25,12 @@
  *      sidebar row comes from that membership, and DSH never prunes it on its
  *      own (an archived id keeps its slot so unarchiving restores position) —
  *      without this step the deleted session keeps a row that cannot open.
- *   6. The id stays in the archive set as a second guard, so a deleted session
+ *   6. `api-session/removed` is emitted so every connected Client drops the
+ *      row from its session list. This is what keeps the deleted session out
+ *      of "Ungrouped": the Client tree buckets any Session with no Workspace
+ *      membership there, so archiving + detaching alone leaves a stray row
+ *      that still offers "delete" and reports "session does not exist".
+ *   7. The id stays in the archive set as a second guard, so a deleted session
  *      never reappears in the default list.
  *
  * @module dsh-session-delete
@@ -64,17 +69,25 @@ async function deleteSession(ctx, args) {
 
   // 1. Resolve the session (live or persisted).
   let observation
+  let alreadyGone = false
   try {
     observation = await ctx.sessionQuery.observeSession(sessionId, { signal })
   } catch (error) {
     const detail = String(error?.message ?? error)
     if (/NOT_FOUND|not found/i.test(detail)) {
-      throw new SessionDeleteError(`session "${sessionId}" does not exist (not live, not persisted)`)
+      // A row can outlive its session when an older plugin version removed the
+      // files but never dropped the Client's summary. The sidebar route opts
+      // into cleanup so clicking such a stale row finishes the job instead of
+      // reporting "session does not exist" forever. Explicit tool/command
+      // calls keep the strict not-found behaviour.
+      if (args.staleRowCleanup === true) alreadyGone = true
+      else throw new SessionDeleteError(`session "${sessionId}" does not exist (not live, not persisted)`)
+    } else {
+      throw new SessionDeleteError(`session "${sessionId}" could not be resolved: ${detail}`)
     }
-    throw new SessionDeleteError(`session "${sessionId}" could not be resolved: ${detail}`)
   }
-  const header = observation?.header ?? {}
-  const live = observation?.source === 'live'
+  const header = alreadyGone ? {} : (observation?.header ?? {})
+  const live = !alreadyGone && observation?.source === 'live'
 
   // 2. Refuse to delete the caller's own session unless explicitly allowed.
   if (!args.allowSelf && args.callerSessionId && args.callerSessionId === sessionId) {
@@ -88,19 +101,19 @@ async function deleteSession(ctx, args) {
   try {
     snapshot = await ctx.sessionPersistence.stat(sessionId, { signal })
   } catch (error) {
-    throw new SessionDeleteError(
+    if (alreadyGone) snapshot = undefined
+    else throw new SessionDeleteError(
       `persistence lookup for "${sessionId}" failed: ${String(error?.message ?? error)}`,
     )
   }
   const location = snapshot?.location?.path
-  if (!location) {
-    if (!live) {
-      throw new SessionDeleteError(
-        `persistence backend reports no stored artifact for "${sessionId}"; this backend cannot delete it`,
-      )
-    }
-    // A live session that has not materialized anything yet has nothing on disk.
+  if (!location && !live && !alreadyGone) {
+    throw new SessionDeleteError(
+      `persistence backend reports no stored artifact for "${sessionId}"; this backend cannot delete it`,
+    )
   }
+  // A live session that has not materialized anything yet, or a stale row whose
+  // artifact was already removed, has nothing on disk — both are fine here.
   const sessionDir = location ? dirname(location) : undefined
 
   // 4. Dry run: report what would happen without touching anything.
@@ -126,7 +139,9 @@ async function deleteSession(ctx, args) {
   const archivedSessionIds = ctx.workspaceRegistry?.archivedSessionIds
   const alreadyArchived = Array.isArray(archivedSessionIds)
     && archivedSessionIds.includes(sessionId)
-  if (live && !alreadyArchived) {
+  // A session that no longer exists cannot be archived (the registry rejects
+  // unknown ids) and needs no archiving — stale rows are cleaned up below.
+  if (!alreadyGone && live && !alreadyArchived) {
     if (!args.force) {
       throw new SessionDeleteError(
         `session "${sessionId}" is live and active; pass force: true to archive and stop its activity before deletion`,
@@ -134,7 +149,7 @@ async function deleteSession(ctx, args) {
     }
     await ctx.workspaceRegistry.archiveSession(sessionId, { stopActivity: true })
     archivedBefore = true
-  } else if (!live && !alreadyArchived) {
+  } else if (!alreadyGone && !live && !alreadyArchived) {
     await ctx.workspaceRegistry.archiveSession(sessionId)
     archivedBefore = true
   }
@@ -163,8 +178,18 @@ async function deleteSession(ctx, args) {
     }
   }
 
-  // 8. The session stays archived: it is deleted, so it must never return to
-  //    the sidebar. A restart drops the in-memory object for good.
+  // 8. Drop the row from every connected Client. This is the step that keeps a
+  //    deleted session out of "Ungrouped": the Client session list derives the
+  //    sidebar from its own summary set, and a Session with no Workspace
+  //    membership lands in the Ungrouped bucket. `api-session/removed` is the
+  //    exact Host event DSH forwards to Clients (and the one the session
+  //    controller emits on `session/disposed`) to remove a summary row. Emitting
+  //    it makes the row disappear immediately instead of lingering as a stray.
+  //    It is safe to emit even for a stale row whose artifact was already gone.
+  ctx.emit('api-session/removed', sessionId)
+
+  // The session stays archived as a second guard: it is deleted, so it must
+  // never return to the sidebar. A restart drops the in-memory object for good.
 
   return {
     deleted: true,
@@ -175,9 +200,11 @@ async function deleteSession(ctx, args) {
     detached_from: detached,
     bytes_freed: snapshot?.sizeBytes ?? null,
     event_count: snapshot?.eventCount ?? null,
-    ...(live
-      ? { note: 'live session archived, stopped, and detached; its in-memory object stays hidden until restart' }
-      : { note: 'session archived, removed, and detached from its workspace' }),
+    ...(alreadyGone
+      ? { note: 'stale sidebar row with no stored session was cleaned up' }
+      : live
+        ? { note: 'live session archived, stopped, detached, and removed from every client' }
+        : { note: 'session archived, files removed, and detached from every client' }),
   }
 }
 
@@ -294,6 +321,10 @@ export function apply(ctx) {
             force: body.force === true,
             dryRun: body.dryRun === true,
             allowSelf: body.allowSelf === true,
+            // The sidebar can hold a stale row from an older delete that removed
+            // the files but never dropped the Client summary. Let a click on it
+            // finish the cleanup instead of reporting "session does not exist".
+            staleRowCleanup: true,
           })
           return Response.json({ ok: true, value: result })
         } catch (error) {

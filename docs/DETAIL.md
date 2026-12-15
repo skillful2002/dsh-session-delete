@@ -13,7 +13,9 @@ One Host operation backs every entry point:
   (hover strip), and the same action in the row's `...` menu for touch devices.
   Clicking opens an irreversible-deletion confirmation dialog: the session
   title, an explicit "cannot be undone — no recycle bin" warning, and
-  Cancel/Delete actions.
+  Cancel/Delete actions. On success the dialog closes immediately and a brief,
+  self-dismissing toast confirms the deletion — there is no trailing dialog to
+  dismiss.
 - **`delete_session` tool** — the model calls it with an exact session id.
 - **`/delete-session` command** — a human types `/delete-session <id> [--force] [--dry-run] [--allow-self]`.
 
@@ -29,11 +31,17 @@ The operation, in order:
    the durable archive set gates every later wake. Without `force`, an active
    live session is refused.
 4. Removes the session directory from disk.
-5. Detaches the id from every workspace that still lists it. **This step
-   matters**: the sidebar row comes from that membership, and DSH never prunes
-   it on its own (an archived id keeps its slot so unarchiving restores
-   position) — without it the deleted session keeps a row that cannot open.
-6. Keeps the id in the workspace archive set as a second guard, so a deleted
+5. Detaches the id from every workspace that still lists it. The sidebar row
+   comes from that membership, and DSH never prunes archived ids on its own (an
+   archived id keeps its slot so unarchiving restores position).
+6. Emits `api-session/removed` so every connected Client drops the row from its
+   own session list. **This is the step that prevents the "Ungrouped" residue**:
+   the Client tree buckets any session without workspace membership under
+   "Ungrouped", so archiving + detaching alone leaves a stray row that still
+   offers delete and reports "session does not exist". The event removes the row
+   everywhere; clicking a stale row left by an older version completes the
+   cleanup instead of erroring.
+7. Keeps the id in the workspace archive set as a second guard, so a deleted
    session never reappears in the default list.
 
 ## Parameters (tool and command)
